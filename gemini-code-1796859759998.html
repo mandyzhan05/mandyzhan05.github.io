@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandy Zhan — Portfolio</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;        /* Crisp off-white */
+      --bg-surface: #ffffff;     /* Pure white cards */
+      --text-primary: #0f172a;   /* Deep slate */
+      --text-secondary: #475569; /* Muted cool grey */
+      --accent: #3b6998;         /* Modern steel/grey-blue */
+      --accent-soft: #eef4fa;    /* Soft grey-blue tint */
+      --border: #e2e8f0;         /* Subtle slate border */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3.5rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-left: 1.75rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero / Header */
+    header { margin-bottom: 4rem; }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .bio {
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 1.02rem;
+    }
+
+    /* Sections */
+    section { margin-bottom: 4rem; }
+
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    /* Skills & Interests Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .skill-group h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 5px;
+    }
+
+    /* Projects List */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .project-links a {
+      font-size: 0.88rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 1rem;
+    }
+
+    .project-links a:hover { text-decoration: underline; }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    /* Contact & Footer */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      padding: 0.6rem 1.15rem;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .contact-btn.primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 2.5rem 1.25rem; }
+      h1 { font-size: 2rem; }
+      .nav-links a { margin-left: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="#" class="nav-brand" id="nav-name"></a>
+      <div class="nav-links">
+        <a href="#experience">Experience &amp; Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header>
+      <h1 id="hero-name"></h1>
+      <p class="tagline" id="hero-tagline"></p>
+      <p class="bio" id="hero-bio"></p>
+    </header>
+
+    <section id="experience">
+      <h2>Technical Skills &amp; Interests</h2>
+      <div class="skills-grid" id="skills-container"></div>
+    </section>
+
+    <section id="projects">
+      <h2>Highlighted Projects</h2>
+      <div class="projects-list" id="projects-container"></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-links" id="contact-container"></div>
+    </section>
+
+    <footer id="footer-text"></footer>
+  </div>
+
+  <script>
+    // =========================================================
+    // EDIT YOUR INFORMATION BELOW — NO HTML KNOWLEDGE REQUIRED
+    // =========================================================
+    const portfolioData = {
+      name: "Mandy Zhan",
+      tagline: "Data Science & Machine Learning",
+      bio: "Focused on statistical modeling, deep learning architectures, and transforming complex datasets into clear, actionable insights.",
+
+      skillsAndInterests: [
+        {
+          category: "Languages & Core Tools",
+          items: ["Python", "SQL", "LaTeX", "SPSS", "Git", "Linux / HPC"]
+        },
+        {
+          category: "ML & Deep Learning",
+          items: ["PyTorch", "scikit-learn", "Hugging Face", "Random Forests", "CNNs & RNNs"]
+        },
+        {
+          category: "Research & Domain Interests",
+          items: ["Survival Analysis", "NLP Sentiment Modeling", "Predictive Analytics", "Statistical Inference"]
+        }
+      ],
+
+      projects: [
+        {
+          title: "Wildfire Evacuation Survival Analysis",
+          description: "Built a Random Forest survival analysis pipeline predicting 12-, 24-, 48-, and 72-hour evacuation probabilities, evaluated via Brier score for the WiDS Worldwide Global Dathon.",
+          tags: ["Python", "scikit-learn", "Survival Analysis"],
+          links: [
+            { label: "GitHub Repo →", url: "https://github.com/yourusername/project-1" }
+          ]
+        },
+        {
+          title: "IMDb Sentiment Classifier (RNN / GRU)",
+          description: "Trained a recurrent binary sentiment classifier in PyTorch paired with DistilBERT tokenization on the IMDb movie review dataset.",
+          tags: ["PyTorch", "Transformers", "NLP"],
+          links: [
+            { label: "GitHub Repo →", url: "https://github.com/yourusername/project-2" },
+            { label: "Technical Report →", url: "https://github.com/yourusername/project-2/report.pdf" }
+          ]
+        },
+        {
+          title: "Expected Goals (xG) Calibration Model",
+          description: "Developed and calibrated a class-weighted Random Forest classifier to estimate soccer shot conversion probabilities.",
+          tags: ["Python", "Probability Calibration", "Data Analysis"],
+          links: [
+            { label: "GitHub Repo →", url: "https://github.com/yourusername/project-3" }
+          ]
+        }
+      ],
+
+      contact: [
+        { label: "Email Me", url: "mailto:you@example.com", primary: true },
+        { label: "GitHub", url: "https://github.com/yourusername", primary: false },
+        { label: "LinkedIn", url: "https://linkedin.com/in/yourusername", primary: false }
+      ]
+    };
+
+    // =========================================================
+    // RENDER ENGINE (No need to edit below this line)
+    // =========================================================
+    document.title = `${portfolioData.name} — Portfolio`;
+    document.getElementById("nav-name").textContent = portfolioData.name;
+    document.getElementById("hero-name").textContent = portfolioData.name;
+    document.getElementById("hero-tagline").textContent = portfolioData.tagline;
+    document.getElementById("hero-bio").textContent = portfolioData.bio;
+    document.getElementById("footer-text").textContent = `© ${new Date().getFullYear()} ${portfolioData.name}`;
+
+    const skillsContainer = document.getElementById("skills-container");
+    portfolioData.skillsAndInterests.forEach(group => {
+      const card = document.createElement("div");
+      card.className = "skill-group";
+      card.innerHTML = `
+        <h3>${group.category}</h3>
+        <div class="tags">${group.items.map(item => `<span class="tag">${item}</span>`).join("")}</div>
+      `;
+      skillsContainer.appendChild(card);
+    });
+
+    const projectsContainer = document.getElementById("projects-container");
+    portfolioData.projects.forEach(project => {
+      const card = document.createElement("div");
+      card.className = "project-card";
+      const linksHTML = project.links
+        .map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>`)
+        .join("");
+      const tagsHTML = project.tags
+        .map(tag => `<span class="tag">${tag}</span>`)
+        .join("");
+
+      card.innerHTML = `
+        <div class="project-header">
+          <span class="project-title">${project.title}</span>
+          <div class="project-links">${linksHTML}</div>
+        </div>
+        <p class="project-desc">${project.description}</p>
+        <div class="tags">${tagsHTML}</div>
+      `;
+      projectsContainer.appendChild(card);
+    });
+
+    const contactContainer = document.getElementById("contact-container");
+    portfolioData.contact.forEach(item => {
+      const btn = document.createElement("a");
+      btn.className = item.primary ? "contact-btn primary" : "contact-btn";
+      btn.href = item.url;
+      btn.textContent = item.label;
+      if (!item.url.startsWith("mailto:")) {
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+      }
+      contactContainer.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
