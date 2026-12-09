@@ -1,2 +1,2 @@
-# personal_website
+# Mandy Zhan's Personal Website
 Personal website for CS 407.
